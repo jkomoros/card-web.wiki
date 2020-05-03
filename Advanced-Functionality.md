@@ -10,6 +10,10 @@ When you're editing a card and have selected some text, if you hit Cmd-Shift-K, 
 
 If you don't see any existing cards, you can click the plus button at the bottom of that dialog and it will automatically create a new stub card and link to it with that title. This is a great way to stub out ideas you want to develop more, since new cards are unpublished by default, so only you will see that there's even a link there.
 
+## Inbound Links
+
+In the card info panel, it prints out cards that link to this one. Cards that link to this one, but where this card does not yet link back to it, are shown in bold.
+
 # Important Concepts
 
 ## Published
