@@ -2,6 +2,14 @@ This page documents advanced functionality of the card-web app that is not immed
 
 For basic features that all users can use, see https://medium.com/@komorama/how-to-use-thecompendium-cards-ee8660b16b11
 
+# Important Concepts
+
+## Published
+
+Cards by default are only visible to their creator. It is not until they are **published** that they are visible to others who have view privileges for the app. For users who can view them, unpublished cards show up as gray cards, and links to them show up as red. For users who cannot view them, the app pretends they don't exist (their data is literally not downloaded to the client), and links to them render as though there is no link.
+
+When you're ready for a card to be visible to other viewers, hit the publish button.
+
 ## Card id, name, and slugs
 
 Each card has a single id, which is set at creation time and never changes. The card's id is the foolproof way to find the card; it is how cards link to other cards, among other things. But the id is often a string like `c-123-abcdef`, which is not pretty or memorable. For that reason, cards can also have 0 or more `slugs`, which are prettier strings like `complex-vs-complicated`. A slug once added can never be removed (since external links might point to it). A card can be navigated to by using its id or any of its slugs. A card also has a **name**, which is the default identifier to show for it. Typically this name is the first slug set. The name is what will canonically be shown in the URL when the card is being viewed.
@@ -15,3 +23,9 @@ Every card exists in the context of a single **section**. A section is a named *
 It is possible to have cards that are part of no section. These cards are known as *orphans* and they don't show up by default in any collection, and are only visible when they are navigated to directly.
 
 **Tags** are like sections, except that they are **unordered**. Instead, they merely contain the set of cards that are affiliated. Tags thus can be used as filters. Tags also display underneath a card and in the card info panel. When a user clicks on them, they'll be taken to the same card, but in the context of that collection
+
+## Substantive
+
+When you edit a card, there's a box for 'Substantive'. This should be checked if the edit you're doing changed enough that someone might conceivably want to read the card again. Its meant to differentiate between edits that are minor or typo-fixing and edits that add content. Certain types of edits, like changing the section of a card or toggling whether it is published, automatically turn on the substantive box.
+
+The only real difference for substantive edits is that un-substantive edits are ignored when doing sorts based on recent.
