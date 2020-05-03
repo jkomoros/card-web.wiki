@@ -10,22 +10,22 @@ When you're editing a card and have selected some text, if you hit Cmd-Shift-K, 
 
 If you don't see any existing cards, you can click the plus button at the bottom of that dialog and it will automatically create a new stub card and link to it with that title. This is a great way to stub out ideas you want to develop more, since new cards are unpublished by default, so only you will see that there's even a link there.
 
-## Inbound Links
-
-In the card info panel, it prints out cards that link to this one. Cards that link to this one, but where this card does not yet link back to it, are shown in bold.
-
 ## Content Editable
 
 When editing cards, you can edit the body text in the field marked body, or you can edit the text live on the card. Editing it live on the card is the preferred way because there are fewer bugs. You can use keyboard shortcuts:
 
 * Ctrl-B : Bold
 * Ctrl-K : link selected text to non-card link
-* Ctrl-Shift-K : find a card to link to (see above section)
+* Ctrl-Shift-K : find a card to link to (see below section)
 * Ctrl-I: italics
 * Ctrl-7: bullets
 * Ctrl-8: numbered list
 
 Note that the body editing via content editable has a number of [known issues](https://github.com/jkomoros/card-web/issues?q=is%3Aissue+is%3Aopen+label%3Acontenteditable+).
+
+## Inbound Links
+
+In the card info panel, it prints out cards that link to this one. Cards that link to this one, but where this card does not yet link back to it, are shown in bold.
 
 # Important Concepts
 
