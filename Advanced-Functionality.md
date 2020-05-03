@@ -10,6 +10,22 @@ When you're editing a card and have selected some text, if you hit Cmd-Shift-K, 
 
 If you don't see any existing cards, you can click the plus button at the bottom of that dialog and it will automatically create a new stub card and link to it with that title. This is a great way to stub out ideas you want to develop more, since new cards are unpublished by default, so only you will see that there's even a link there.
 
+## TODOs
+
+The web app has an advanced TODO functionality. It keeps track of TODOs that the author of a card might want to do. There are many different types of auto TODOs (enumerated below). These TODOs show up as red tags beneath the card for users who have edit access on it. The auto TODOs are set automatically when some condition is met, for example the 'Inbound Links' auto TODO is set for any card that does not yet have other cards that link to it. But sometimes you want to ignore a TODO, or turn it on even when it normally wouldn't be. When editing a card, you can add a Force Enable or Force Disable for any TODO.
+
+TODOs all have filters (see below on URLs and Filters), making it easy to find cards that have a certain type of TODO. Any card that has any TODO will also match the `has-todo` filter. Thus, the URL `/c/has-todo/` is a great way to see cards of yours that still need things to be done on them.
+
+* slug - Applies for cards that do not yet have a slug (that is, their default url show their ID instead of a human-readable name)
+* content - Applies for cards that have zero characters of content in their body
+* substantive-content - Applies for cards that have only a trivial amount of content in their body
+* links - Applies for cards that do not link out to any other cards
+* inbound-links - Applies for cards that do not yet have any other cards that link to them
+* reciprocal-links - Applies for cards where there is at least one inbound link to them that does not have a matching outbound link. If you want to ignore that link, x it out in the "Missing Reciprocal Links" section of the editor
+* tags - Applies for cards that don't yet have any tags applied. 
+* published - Applies for cards that are not yet published
+* freeform-todo - Applies for cards that have any text in their Freeform TODO text field
+
 ## URLs
 
 The web app has a powerful filter/sort system that can be accessed via modifying URLs. There currently aren't many affordances in the app to modify them.
@@ -81,6 +97,7 @@ The web app supports a number of powerful filters and sorts, although this funct
 
 Filters are unordered collections of cards. When applied to a collection, they remove any cards in the collection that aren't in their list. There are many, many filters. Many have a positive and negative version. Filters that are part of the general has-todo filter have needs- and does-not-need variants (see more on TODOs, above).
 
+* `has-todo` / `no-todo` - If the card has ANY todos active
 * `has-comments` / `no-comments`
 * `has-notes` / `no-notes`
 * `has-slug` / `no-slug` / `needs-slug` / `does-not-need-slug`
