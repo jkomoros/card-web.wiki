@@ -10,6 +10,28 @@ When you're editing a card and have selected some text, if you hit Cmd-Shift-K, 
 
 If you don't see any existing cards, you can click the plus button at the bottom of that dialog and it will automatically create a new stub card and link to it with that title. This is a great way to stub out ideas you want to develop more, since new cards are unpublished by default, so only you will see that there's even a link there.
 
+## URLs
+
+The web app has a powerful filter/sort system that can be accessed via modifying URLs. There currently aren't many affordances in the app to modify them.
+
+The URL is constructed like so:
+
+1. `c` - For the card viewer
+2. The default set of cards to show. This is almost always `all`, so it's canonically elided. If you view a reading list, that's actually a special set, instead of `all`
+3. Zero or more filters, separated by `/`. The final collection of cards is the **intersection** of all filters
+4. *Optional* a sort, like so `sort/<sort-name>/[reverse]`
+5. The card name, slug, or ID
+
+Every link links to a specific card *in the context of a certain filtered/sorted set of cards*. When users navigate around the webapp and click links to other cards, the URL keeps the same filters and sort, unless the selected card isn't in that collection, in which case it updates the URL to the card's default collection.
+
+If you omit a card ID, then the URL will select the first card that matches that collection: `/c/starred/` will link to the user's collection of starred cards.
+
+Mostly you'll want to add filters. There is a long, long list of available filters (see the section below that enumerates them).
+
+When you chain filters together, it's the intersection of them: `/c/has-substantive-content/unpublished/` for example would select the set of cards that have non-trivial content, but are not yet published.
+
+However, it's also possible to **union** multiple filters together by delimiting them with a `+`: `/c/starred+read/has-comments/` would select all cards that have a star or a read by the current user, AND have comments. The filters that are unions are basically treated as though they are a single filter that combines all of the items in any of the filters they are made of; they are then intersected with any later filters.
+
 ## Content Editable
 
 When editing cards, you can edit the body text in the field marked body, or you can edit the text live on the card. Editing it live on the card is the preferred way because there are fewer bugs. You can use keyboard shortcuts:
