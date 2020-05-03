@@ -4,11 +4,19 @@ For basic features that all users can use, see https://medium.com/@komorama/how-
 
 # Advanced Functionality
 
+## Searching for cards
+
+Hit the magnifying glass below any card to search for a card. It's a powerful search engine that will also match cards that only partially match the query.
+
 ## Linking to other cards
 
 When you're editing a card and have selected some text, if you hit Cmd-Shift-K, instead of showing a normal dialog to ask for the URL to point to, it pops open a search dialog box to find the card you want to link to. Just select the thumbnail of the card you want to link to.
 
 If you don't see any existing cards, you can click the plus button at the bottom of that dialog and it will automatically create a new stub card and link to it with that title. This is a great way to stub out ideas you want to develop more, since new cards are unpublished by default, so only you will see that there's even a link there.
+
+## Hovering over cards
+
+Any time that there's a link, tag, or thumbnail representing another card, if you hover over it and pause a preview window will show up.
 
 ## TODOs
 
@@ -29,6 +37,8 @@ TODOs all have filters (see below on URLs and Filters), making it easy to find c
 ## URLs
 
 The web app has a powerful filter/sort system that can be accessed via modifying URLs. There currently aren't many affordances in the app to modify them.
+
+The back button should work; if you want to go back to a card you were recently looking at, you can hit the back button.
 
 The URL is constructed like so:
 
