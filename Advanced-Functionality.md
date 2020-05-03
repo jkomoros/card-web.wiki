@@ -53,6 +53,43 @@ It is possible to have cards that are part of no section. These cards are known 
 
 **Tags** are like sections, except that they are **unordered**. Instead, they merely contain the set of cards that are affiliated. Tags thus can be used as filters. Tags also display underneath a card and in the card info panel. When a user clicks on them, they'll be taken to the same card, but in the context of that collection
 
+## Filters and Sorts
+
+The web app supports a number of powerful filters and sorts, although this functionality isn't exposed in the UI; you have to know to modify the URL by hand.  (See the URL section above about how to modify the URL).
+
+Filters are unordered collections of cards. When applied to a collection, they remove any cards in the collection that aren't in their list. There are many, many filters. Many have a positive and negative version. Filters that are part of the general has-todo filter have needs- and does-not-need variants (see more on TODOs, above).
+
+* `has-comments` / `no-comments`
+* `has-notes` / `no-notes`
+* `has-slug` / `no-slug` / `needs-slug` / `does-not-need-slug`
+* `has-content` / `no-content`/ `needs-content` / `does-not-need-content` - Whether the card has even a single character of body content
+* `has-substantive-content` / `needs-substantive-content` / `needs-substantive-content` / `does-not-need-substantive-content` - Whether the card has more than a non-trivial amount of content
+* `has-links` / `no-links` / `needs-links` / `does-not-need-links` - Whether the card links out to other cards
+* `has-inbound-links` / `no-inbound-links` / `needs-inbound-links` / `does-not-need-inbound-links` - whether other cards link to this one
+* `has-all-reciprocal-links` / `needs-reciprocal-links` / `does-not-need-reciprocal-links` / `needs-reciprocal-links` - Whether every inbound link to this card that is not listed as an override is matched with an outbound link
+* `has-tags` / `no-tags` / `needs-tags` / `does-not-need-tags`
+* `published` / `unpublished` / `does-not-need-to-be-published` / `needs-to-be-published`
+* `has-tweet` / `no-tweet`
+* `has-freeform-todo` / `does-not-have-freeform-todo` - Whether the Freeform TODO field on the card is empty
+
+* `starred` / `unstarred`
+* `read` / `unread`
+* *One for each section and tag name*
+
+There are a number of sorts:
+
+* `default` - Each card in order that they appear in their section, with each section in order by their ordinal
+* `recent` - Reverse chronological order of when cards have been substantively edited OR commented on
+* `link-count` - Descending by number of inbound links
+* `updated` - Descending order of last substantive edit
+* `stars` - Descending by number of stars
+* `commented` - Descending by when they were last commented on
+* `last-tweeted` - Descending by when they were last tweeted by the bot
+* `tweet-count` - Descending by how many times they've been tweeted
+* `tweet-order` - The order the bot will tweet them out in
+
+Only a single sort can be applied at a time.
+
 ## Substantive
 
 When you edit a card, there's a box for 'Substantive'. This should be checked if the edit you're doing changed enough that someone might conceivably want to read the card again. Its meant to differentiate between edits that are minor or typo-fixing and edits that add content. Certain types of edits, like changing the section of a card or toggling whether it is published, automatically turn on the substantive box.
