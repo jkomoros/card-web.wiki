@@ -27,6 +27,10 @@ Note that the body editing via content editable has a number of [known issues](h
 
 In the card info panel, it prints out cards that link to this one. Cards that link to this one, but where this card does not yet link back to it, are shown in bold.
 
+## Similar cards / Suggested Tags
+
+The web-app will automatically suggest tags and similar cards for editors. While you're editing, you'll see a 'Similar Cards' list in the card-info panel to the right, and a 'Suggested Tags' in the editor itself. The similar cards list skips links and inbound_links for the card. The suggested tags skips tags that are already on the card. The overlap detection is done via looking for the most distinctive words on cards and seeing how they overlap with the current card.
+
 # Important Concepts
 
 ## Published
