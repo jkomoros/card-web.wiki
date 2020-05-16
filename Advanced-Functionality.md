@@ -10,9 +10,11 @@ Hit the magnifying glass below any card to search for a card. It's a powerful se
 
 ## Linking to other cards
 
-When you're editing a card and have selected some text, if you hit Cmd-Shift-K, instead of showing a normal dialog to ask for the URL to point to, it pops open a search dialog box to find the card you want to link to. Just select the thumbnail of the card you want to link to.
+When you're editing a card and have selected some text, if you hit Cmd-K, instead of showing a normal dialog to ask for the URL to point to, it pops open a search dialog box to find the card you want to link to. Just select the thumbnail of the card you want to link to.
 
 If you don't see any existing cards, you can click the plus button at the bottom of that dialog and it will automatically create a new stub card and link to it with that title. This is a great way to stub out ideas you want to develop more, since new cards are unpublished by default, so only you will see that there's even a link there.
+
+If you want to link something other than a card (e.g. a normal external link), then hit the link button in the bottom right up the dialog that shows up.
 
 ## Hovering over cards
 
