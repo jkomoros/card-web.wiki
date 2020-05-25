@@ -123,6 +123,12 @@ Filters are unordered collections of cards. When applied to a collection, they r
 * `has-tweet` / `no-tweet`
 * `has-freeform-todo` / `does-not-have-freeform-todo` - Whether the Freeform TODO field on the card is empty
 
+There are also special multi-part filters, called configurable filters, which have multiple slashes in their name, e.g. `updated/before/2020-3-20`
+
+Date based configurable filters have this form: `PROPERTYNAME/DATESELECTOR`, where PROPERTYNAME can be either `updated` or `last-tweeted`, and DATESELECTOR can be `before/DATE`, `after/DATE`, `between/DATE1/DATE2`, where DATE is any string that can be parsed by a Javascript new Date(), and typically is something like `2020-3-10`. For between, the dates can be in either order.
+
+Another type of multi-part filter is the link filters. They all start with a keyword, then a card ID or slug, and then the ones that take a configurable number are followed by an integer. If the card ID or slug is prepended with `+` then that key card will be included in the filter, otherwise it will be excluded and only other cards that it links to will be. There are three types: `descendants` for all cards that are linked out from this card, `ancestors` for following inbound links up, and `connections` which combines both descendants and ancestors. As a special case, for the case of the count int being 1, you can skip the integer: `children`, `parents`, `direct-connections`
+
 * `starred` / `unstarred`
 * `read` / `unread`
 * *One for each section and tag name*
