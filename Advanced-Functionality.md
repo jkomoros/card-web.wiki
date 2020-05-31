@@ -145,6 +145,7 @@ There are a number of sorts:
 * `tweet-count` - Descending by how many times they've been tweeted
 * `tweet-order` - The order the bot will tweet them out in
 * `todo-difficulty` - Orders cards by how difficult their total remaining TODOs are. Typically used in conjunction with a filter like `unpublished`, since cards that are published and have no remaining TODOs will be at the top of the list. Useful for finding the cards that need just a bit of work to publish.
+* `card-rank` - The 'page rank' for cards, where cards that are linked to from important cards get higher rank. 
 
 Only a single sort can be applied at a time.
 
