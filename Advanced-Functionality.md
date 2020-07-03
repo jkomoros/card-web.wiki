@@ -129,6 +129,8 @@ Date based configurable filters have this form: `PROPERTYNAME/DATESELECTOR`, whe
 
 Another type of multi-part filter is the link filters. They all start with a keyword, then a card ID or slug, and then the ones that take a configurable number are followed by an integer. If the card ID or slug is prepended with `+` then that key card will be included in the filter, otherwise it will be excluded and only other cards that it links to will be. There are three types: `descendants` for all cards that are linked out from this card, `ancestors` for following inbound links up, and `connections` which combines both descendants and ancestors. As a special case, for the case of the count int being 1, you can skip the integer: `children`, `parents`, `direct-connections`
 
+The final type of configurable filter is `exclude`, which takes one argument: a list of ids or slugs of cards to exclude, with multiple identifiers separated by `+`
+
 * `starred` / `unstarred`
 * `read` / `unread`
 * *One for each section and tag name*
