@@ -124,6 +124,9 @@ Filters are unordered collections of cards. When applied to a collection, they r
 * `has-tweet` / `no-tweet`
 * `has-freeform-todo` / `does-not-have-freeform-todo` - Whether the Freeform TODO field on the card is empty
 
+There are also filters for every card content-type:
+`content` / `not-content` / `section-head` / `not-section-head` / `working-notes` / `not-working-notes`
+
 There are also special multi-part filters, called configurable filters, which have multiple slashes in their name, e.g. `updated/before/2020-3-20`
 
 Date based configurable filters have this form: `PROPERTYNAME/DATESELECTOR`, where PROPERTYNAME can be either `updated` or `last-tweeted`, and DATESELECTOR can be `before/DATE`, `after/DATE`, `between/DATE1/DATE2`, where DATE is any string that can be parsed by a Javascript new Date(), and typically is something like `2020-3-10`. For between, the dates can be in either order.
