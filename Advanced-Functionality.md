@@ -111,6 +111,7 @@ Filters are unordered collections of cards. When applied to a collection, they r
 
 * `has-todo` / `no-todo` - If the card has ANY todos active
 * `has-comments` / `no-comments`
+* `orphaned` / `not-orphaned` - Whether the card is part of a section or not. Note that the default set of cards explicitly only includes cards that are in a section, so `c/orphaned/` will match no cards. To have some cards possibly match that filter, use the everything set, which includes literally everything: `c/everything/orphaned/`
 * `has-notes` / `no-notes`
 * `has-slug` / `no-slug` / `needs-slug` / `does-not-need-slug`
 * `has-content` / `no-content`/ `needs-content` / `does-not-need-content` - Whether the card has even a single character of body content
@@ -150,6 +151,8 @@ There are a number of sorts:
 * `card-rank` - The 'page rank' for cards, where cards that are linked to from important cards get higher rank. 
 
 Only a single sort can be applied at a time.
+
+Technically all of these filters and sorts are based off of a *set* --the set of ordered cards. In practice, you're almost always using the default set, called `main`, and it's elided from the URL. The other two sets you might use are `reading-list` (the user's personal reading list, in their own personal order), and `everything`--which includes literally every card, including ones that aren't in any section.
 
 ## Substantive
 
