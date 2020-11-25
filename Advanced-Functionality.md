@@ -131,7 +131,7 @@ There are also special multi-part filters, called configurable filters, which ha
 
 Date based configurable filters have this form: `PROPERTYNAME/DATESELECTOR`, where PROPERTYNAME can be either `updated` or `last-tweeted`, and DATESELECTOR can be `before/DATE`, `after/DATE`, `between/DATE1/DATE2`, where DATE is any string that can be parsed by a Javascript new Date(), and typically is something like `2020-3-10`. For between, the dates can be in either order.
 
-Another type of multi-part filter is the link filters. They all start with a keyword, then a card ID or slug, and then the ones that take a configurable number are followed by an integer. If the card ID or slug is prepended with `+` then that key card will be included in the filter, otherwise it will be excluded and only other cards that it links to will be. There are three types: `descendants` for all cards that are linked out from this card, `ancestors` for following inbound links up, and `connections` which combines both descendants and ancestors. As a special case, for the case of the count int being 1, you can skip the integer: `children`, `parents`, `direct-connections`
+Another type of multi-part filter is the link filters. They all start with a keyword, then a card ID or slug, and then the ones that take a configurable number are followed by an integer. If the card ID or slug is prepended with `+` then that key card will be included in the filter, otherwise it will be excluded and only other cards that it links to will be. There are three types: `descendants` for all cards that are linked out from this card, `ancestors` for following inbound links up, and `connections` which combines both descendants and ancestors. As a special case, for the case of the count int being 1, you can skip the integer: `children`, `parents`, `direct-connections`. These filters also introduce their own sort order by default based on how many degrees of separation the cards are. If you want the normal sort order, append `sort/original-order` to your URL
 
 The final type of configurable filter is `exclude`, which takes one argument: a list of ids or slugs of cards to exclude, with multiple identifiers separated by `+`
 
@@ -141,7 +141,8 @@ The final type of configurable filter is `exclude`, which takes one argument: a 
 
 There are a number of sorts:
 
-* `default` - Each card in order that they appear in their section, with each section in order by their ordinal
+* `default` - Each card in order that they appear in their section, with each section in order by their ordinal, unless a configurable filter like the link-degree ones are used, in which case it will sort based on that.
+* `original-order` - Like `default`, but always uses the original order of the cards, even if a configurable filter with an overriding sort was used.
 * `recent` - Reverse chronological order of when cards have been substantively edited OR commented on
 * `link-count` - Descending by number of inbound links
 * `updated` - Descending order of last substantive edit
