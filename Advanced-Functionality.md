@@ -129,7 +129,7 @@ There are also filters for every card content-type:
 
 There are also special multi-part filters, called configurable filters, which have multiple slashes in their name, e.g. `updated/before/2020-3-20`
 
-The most common type of configurable filter is the query filter, which takes queries like `query/hill+finding/`. Those queries will lead to the collection that's returned being sorted by how well they match the query, unless you append `sort/original-order/`. The query should be encoded with spaces as `+`, and any other non-url-safe characters encoded using `encodeURIComponent`, which for example would expand `/` to `%2F`.
+The most common type of configurable filter is the query filter, which takes queries like `query/hill+finding/`. Those queries will lead to the collection that's returned being sorted by how well they match the query, unless you append `sort/original-order/`. The query should be encoded with spaces as `+`, and any other non-url-safe characters encoded using `encodeURIComponent`, which for example would expand `/` to `%2F`. If you want to only show cards that match all provided terms (in any order), use `query-strict` as the filter name.
 
 Date based configurable filters have this form: `PROPERTYNAME/DATESELECTOR`, where PROPERTYNAME can be either `updated` or `last-tweeted`, and DATESELECTOR can be `before/DATE`, `after/DATE`, `between/DATE1/DATE2`, where DATE is any string that can be parsed by a Javascript new Date(), and typically is something like `2020-3-10`. For between, the dates can be in either order.
 
