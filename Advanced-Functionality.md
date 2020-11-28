@@ -131,11 +131,13 @@ There are also special multi-part filters, called configurable filters, which ha
 
 The most common type of configurable filter is the query filter, which takes queries like `query/hill+finding/`. Those queries will lead to the collection that's returned being sorted by how well they match the query, unless you append `sort/original-order/`. The query should be encoded with spaces as `+`, and any other non-url-safe characters encoded using `encodeURIComponent`, which for example would expand `/` to `%2F`. If you want to only show cards that match all provided terms (in any order), use `query-strict` as the filter name.
 
+Another type is `exclude`. It reverses whatever filter comes immediately after it, which can be a normal filter, and inverted filter, a compound filter, or another configurable filter. That means that e.g. `c/exclude/query/siren/` is totally legitimate. Note that instead of doing `c/exclude/has-links/`(that is, excluding a normal filter), it's best to just do the inverted version of that filter, e.g. in this case `c/no-links/`.
+
 Date based configurable filters have this form: `PROPERTYNAME/DATESELECTOR`, where PROPERTYNAME can be either `updated` or `last-tweeted`, and DATESELECTOR can be `before/DATE`, `after/DATE`, `between/DATE1/DATE2`, where DATE is any string that can be parsed by a Javascript new Date(), and typically is something like `2020-3-10`. For between, the dates can be in either order.
 
 Another type of multi-part filter is the link filters. They all start with a keyword, then a card ID or slug, and then the ones that take a configurable number are followed by an integer. If the card ID or slug is prepended with `+` then that key card will be included in the filter, otherwise it will be excluded and only other cards that it links to will be. There are three types: `descendants` for all cards that are linked out from this card, `ancestors` for following inbound links up, and `connections` which combines both descendants and ancestors. As a special case, for the case of the count int being 1, you can skip the integer: `children`, `parents`, `direct-connections`. These filters also introduce their own sort order by default based on how many degrees of separation the cards are. If you want the normal sort order, append `sort/original-order` to your URL
 
-The final type of configurable filter is `exclude`, which takes one argument: a list of ids or slugs of cards to exclude, with multiple identifiers separated by `+`
+The final type of configurable filter is `cards`, which takes one argument: a list of ids or slugs of cards to match, with multiple identifiers separated by `+`. This filter is typically used in conjunction with `exclude`, e.g. `c/has-content/exclude/cards/complex-complicated/`
 
 * `starred` / `unstarred`
 * `read` / `unread`
