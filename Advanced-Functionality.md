@@ -139,6 +139,8 @@ Another type of multi-part filter is the link filters. They all start with a key
 
 Another type of configurable filter is `limit`, which takes a single argument, the number of cards to limit to, e.g. `limit/10` would limit to show only the first 10 cards.
 
+Another type of configurable filter is `similar`, which takes a single argument (the cardID to key off of) and filters cards based on how similar they are. The cardID can be preprended with a `+` to include that key card in the returned set. This filter is a bit odd in that it doesn't actually filter out anything (except for the key card, if there's no `+`), but rather is used for its implicit sort values. It's typically used in conjunction with limit, e.g. `c/similar/c-123-45678/limit/5/`.
+
 The final type of configurable filter is `cards`, which takes one argument: a list of ids or slugs of cards to match, with multiple identifiers separated by `+`. This filter is typically used in conjunction with `exclude`, e.g. `c/has-content/exclude/cards/complex-complicated/`
 
 * `starred` / `unstarred`
