@@ -121,6 +121,8 @@ Filters are unordered collections of cards. When applied to a collection, they r
 * `has-all-reciprocal-links` / `needs-reciprocal-links` / `does-not-need-reciprocal-links` / `needs-reciprocal-links` - Whether every inbound link to this card that is not listed as an override is matched with an outbound link
 * `has-tags` / `no-tags` / `needs-tags` / `does-not-need-tags`
 * `published` / `unpublished` / `does-not-need-to-be-published` / `needs-to-be-published`
+* `prioritized` / `not-prioritized` - An auto TODO that only is applied manually for cards that the author wants to prioritize developing.
+* `mined-for-content` / `not-mined-for-content` / `does-not-need-to-be-mined-for-content` / `needs-to-be-mined-for-content` - Working notes cards by default need to be 'mined for content' - that is, have their insights captured in normal content cards that reference back to them via a `mined-from` reference. This TODO captures that need. It will only ever turn off for working-notes cards if you manually disable the TODO. If you want to find cards that are partially mined, you can filter for `has-inbound-mined-from-references/not-mined`, which will return cards that have at least some mined-from references inbound, but haven't yet been affirmatively marked as fully mined.
 * `has-tweet` / `no-tweet`
 * `has-freeform-todo` / `does-not-have-freeform-todo` - Whether the Freeform TODO field on the card is empty
 
