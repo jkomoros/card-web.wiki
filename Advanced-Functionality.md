@@ -135,6 +135,8 @@ The most common type of configurable filter is the query filter, which takes que
 
 Another type is `exclude`. It reverses whatever filter comes immediately after it, which can be a normal filter, and inverted filter, a compound filter, or another configurable filter. That means that e.g. `c/exclude/query/siren/` is totally legitimate. Note that instead of doing `c/exclude/has-links/`(that is, excluding a normal filter), it's best to just do the inverted version of that filter, e.g. in this case `c/no-links/`.
 
+Another type is `combine`. It's like the ability to do a union filter of normal filters (e.g. `starred+half-baked`), but it can operate on configurable filters. It takes two separate sub-filters and returns their union. So for example `combine/query/siren/children/g487aed6370_0_45/` would return results that include the word 'siren' or are children of card g487aed6370_0_45.
+
 Date based configurable filters have this form: `PROPERTYNAME/DATESELECTOR`, where PROPERTYNAME can be either `updated` or `last-tweeted`, and DATESELECTOR can be `before/DATE`, `after/DATE`, `between/DATE1/DATE2`, where DATE is any string that can be parsed by a Javascript new Date(), and typically is something like `2020-3-10`. For between, the dates can be in either order.
 
 Another type of multi-part filter is the link filters. They all start with a keyword, then a card ID or slug, and then the ones that take a configurable number are followed by an integer. If the card ID or slug is prepended with `+` then that key card will be included in the filter, otherwise it will be excluded and only other cards that it links to will be. There are three types: `descendants` for all cards that are linked out from this card, `ancestors` for following inbound links up, and `connections` which combines both descendants and ancestors. As a special case, for the case of the count int being 1, you can skip the integer: `children`, `parents`, `direct-connections`. These filters also introduce their own sort order by default based on how many degrees of separation the cards are. If you want the normal sort order, append `sort/original-order` to your URL.
@@ -148,6 +150,8 @@ The final type of configurable filter is `cards`, which takes one argument: a li
 * `starred` / `unstarred`
 * `read` / `unread`
 * *One for each section and tag name*
+
+You can also combine multiple filters into a union, instead of an or, by using a `+` character. For example `starred+read` would match cards that were starred *or* read. Note that this only works for non-configurable filters; if you want to union filters that include configurable filters, see `combine` above.
 
 There are a number of sorts:
 
