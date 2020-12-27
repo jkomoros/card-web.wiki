@@ -103,6 +103,12 @@ It is possible to have cards that are part of no section. These cards are known 
 
 **Tags** are like sections, except that they are **unordered**. Instead, they merely contain the set of cards that are affiliated. Tags thus can be used as filters. Tags also display underneath a card and in the card info panel. When a user clicks on them, they'll be taken to the same card, but in the context of that collection
 
+## Concept Cards
+
+Cards of type 'concept' are cards the represent a concept. They have a title that defines the concept, a body describing a bit about the concept, and then automatic link sections showing cards that reference the concept. When saving a normal card, if it appears to mention a concept, an explicit concept reference (or an ACK reference) must be added.
+
+If you're an admin, you can see which concepts the system thinks you _might_ be missing. This calculation is very slow. You can enable it by expanding the info panel at the top of the card drawer and checking 'Show Missing Concepts'.
+
 ## Filters and Sorts
 
 The web app supports a number of powerful filters and sorts, although this functionality isn't exposed in the UI; you have to know to modify the URL by hand.  (See the URL section above about how to modify the URL).
@@ -136,6 +142,10 @@ The most common type of configurable filter is the query filter, which takes que
 Another type is `exclude`. It reverses whatever filter comes immediately after it, which can be a normal filter, and inverted filter, a compound filter, or another configurable filter. That means that e.g. `c/exclude/query/siren/` is totally legitimate. Note that instead of doing `c/exclude/has-links/`(that is, excluding a normal filter), it's best to just do the inverted version of that filter, e.g. in this case `c/no-links/`.
 
 Another type is `combine`. It's like the ability to do a union filter of normal filters (e.g. `starred+half-baked`), but it can operate on configurable filters. It takes two separate sub-filters and returns their union. So for example `combine/query/siren/children/g487aed6370_0_45/` would return results that include the word 'siren' or are children of card g487aed6370_0_45.
+
+Another type is `about/concept+str`. This selects any cards that are about the given concept. `concept+string` can be either a string representing the concept to pivot off of, or the ID of the concept card.
+
+Another type is `missing-concept/concept+str`. This selects cards that _appear_ to reference the given concept but don't yet have an explicit concept reference--that is, if you were to open them to edit them, they wouldn't let you save without either accepting or rejecting the suggested concept. `concept+str` may be either a string for the concept in question, or the concept card ID, or the special character `+`, which means "any card that is missing any suggested concept". 
 
 Date based configurable filters have this form: `PROPERTYNAME/DATESELECTOR`, where PROPERTYNAME can be either `updated` or `last-tweeted`, and DATESELECTOR can be `before/DATE`, `after/DATE`, `between/DATE1/DATE2`, where DATE is any string that can be parsed by a Javascript new Date(), and typically is something like `2020-3-10`. For between, the dates can be in either order.
 
