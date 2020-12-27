@@ -109,6 +109,8 @@ Cards of type 'concept' are cards the represent a concept. They have a title tha
 
 If you're an admin, you can see which concepts the system thinks you _might_ be missing. This calculation is very slow. You can enable it by expanding the info panel at the top of the card drawer and checking 'Show Missing Concepts'.
 
+You can create a card by swapping the card_type of an existing card, or by selecting a card that wants to reference a concept card, and in the 'Select card to reference' dialog, hitting the 'Add' button.
+
 ## Filters and Sorts
 
 The web app supports a number of powerful filters and sorts, although this functionality isn't exposed in the UI; you have to know to modify the URL by hand.  (See the URL section above about how to modify the URL).
