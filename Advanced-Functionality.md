@@ -145,7 +145,7 @@ Another type is `exclude`. It reverses whatever filter comes immediately after i
 
 Another type is `combine`. It's like the ability to do a union filter of normal filters (e.g. `starred+half-baked`), but it can operate on configurable filters. It takes two separate sub-filters and returns their union. So for example `combine/query/siren/children/g487aed6370_0_45/` would return results that include the word 'siren' or are children of card g487aed6370_0_45.
 
-Another type is `about/concept+str`. This selects any cards that are about the given concept. `concept+string` can be either a string representing the concept to pivot off of, or the ID of the concept card.
+Another type is `about-concept/concept+str`. This selects any cards that are about the given concept. `concept+string` can be either a string representing the concept to pivot off of, or the ID of the concept card.
 
 Another type is `missing-concept/concept+str`. This selects cards that _appear_ to reference the given concept but don't yet have an explicit concept reference--that is, if you were to open them to edit them, they wouldn't let you save without either accepting or rejecting the suggested concept. `concept+str` may be either a string for the concept in question, or the concept card ID, or the special character `+`, which means "any card that is missing any suggested concept". 
 
