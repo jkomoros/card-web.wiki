@@ -109,7 +109,7 @@ Cards of type 'concept' are cards the represent a concept. They have a title tha
 
 If you're an admin, you can see which concepts the system thinks you _might_ be missing. This calculation is very slow. You can enable it by expanding the info panel at the top of the card drawer and checking 'Show Missing Concepts'.
 
-You can create a card by swapping the card_type of an existing card, or by selecting a card that wants to reference a concept card, and in the 'Select card to reference' dialog, hitting the 'Add' button.
+You can create a card by swapping the card_type of an existing card, or by selecting a card that wants to reference a concept card, and in the 'Select card to reference' dialog, hitting the 'Add' button. Once at least one concept card exists, you'll see it in a Concept tab at the top, and when viewing that tab you can add concept cards directly.
 
 ## Filters and Sorts
 
