@@ -111,6 +111,14 @@ If you're an admin, you can see which concepts the system thinks you _might_ be 
 
 You can create a card by swapping the card_type of an existing card, or by selecting a card that wants to reference a concept card, and in the 'Select card to reference' dialog, hitting the 'Add' button. Once at least one concept card exists, you'll see it in a Concept tab at the top, and when viewing that tab you can add concept cards directly.
 
+There are multiple sub-types of concept references:
+* `concept` - The generic concept reference
+* `synonym` - For when the referred to concept could be used interchangeably with this concept and still make sense. See also title alternates, below.
+* `opposite-of` - For concepts that are in contrast to this concept.
+* `example-of` - For when a card of any type is an example or more specific type of a given concept
+
+Concept cards are known canonically by their title, but also by any "title alternates". These title alternates can be modified by going to the Content -> Title Alternates field in the card editor. A concept card can also be referred to by any of its title alternates (multiple can be separated by commas). All of the various titles/title-alternates of concepts must be unique when normalized and stemmed. That is, things like 'Optimizing is Important' and 'Optimized importance' would be considered equivalent.
+
 ## Filters and Sorts
 
 The web app supports a number of powerful filters and sorts, although this functionality isn't exposed in the UI; you have to know to modify the URL by hand.  (See the URL section above about how to modify the URL).
