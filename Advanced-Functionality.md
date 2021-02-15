@@ -129,6 +129,7 @@ Filters are unordered collections of cards. When applied to a collection, they r
 * `has-comments` / `no-comments`
 * `orphaned` / `not-orphaned` - Whether the card is part of a section or not. Note that the default set of cards explicitly only includes cards that are in a section, so `c/orphaned/` will match no cards. To have some cards possibly match that filter, use the everything set, which includes literally everything: `c/everything/orphaned/`
 * `has-notes` / `no-notes`
+* `has-images` / `no-images`
 * `has-slug` / `no-slug` / `needs-slug` / `does-not-need-slug`
 * `has-content` / `no-content`/ `needs-content` / `does-not-need-content` - Whether the card has even a single character of body content
 * `has-substantive-content` / `needs-substantive-content` / `needs-substantive-content` / `does-not-need-substantive-content` - Whether the card has more than a non-trivial amount of content
