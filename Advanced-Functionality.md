@@ -60,6 +60,8 @@ When you chain filters together, it's the intersection of them: `/c/has-substant
 
 However, it's also possible to **union** multiple filters together by delimiting them with a `+`: `/c/starred+read/has-comments/` would select all cards that have a star or a read by the current user, AND have comments. The filters that are unions are basically treated as though they are a single filter that combines all of the items in any of the filters they are made of; they are then intersected with any later filters.
 
+There are some URLs (e.g. complex filters) that don't have any affordance in the UI. You can modify the URL directly and hit enter in the browser's URL bar, but that leads to a full refresh of the app, which can be slow. You can type Ctrl-Shift-L to pop a dialog that allows you to modify the current location and navigate within the app without a full refresh.
+
 ## Content Editable
 
 When editing cards, you can edit the body text in the field marked body, or you can edit the text live on the card. Editing it live on the card is the preferred way because there are fewer bugs. You can use keyboard shortcuts:
