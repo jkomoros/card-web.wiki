@@ -20,6 +20,14 @@ If you want to link something other than a card (e.g. a normal external link), t
 
 Any time that there's a link, tag, or thumbnail representing another card, if you hover over it and pause a preview window will show up.
 
+## Images
+
+Cards can have images in them. To add an image, open a card for editing, then go to the Content tab in the editor panel and in the images section choose to add an image.
+
+You can paste in a URL to use directly (it should be a full URL like `https://example.com/path/to/image.png` or you can upload a file from your computer.
+
+Once an image is added, you can click the chip for it to open up image properties, including alignment, swapping out for a different image, changing its margin, and its size.
+
 ## TODOs
 
 The web app has an advanced TODO functionality. It keeps track of TODOs that the author of a card might want to do. There are many different types of auto TODOs (enumerated below). These TODOs show up as red tags beneath the card for users who have edit access on it. The auto TODOs are set automatically when some condition is met, for example the 'Inbound Links' auto TODO is set for any card that does not yet have other cards that link to it. But sometimes you want to ignore a TODO, or turn it on even when it normally wouldn't be. When editing a card, you can add a Force Enable or Force Disable for any TODO.
