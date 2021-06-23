@@ -164,7 +164,7 @@ Another type is `exclude`. It reverses whatever filter comes immediately after i
 
 Another type is `combine`. It's like the ability to do a union filter of normal filters (e.g. `starred+half-baked`), but it can operate on configurable filters. It takes two separate sub-filters and returns their union. So for example `combine/query/siren/children/g487aed6370_0_45/` would return results that include the word 'siren' or are children of card g487aed6370_0_45.
 
-Another type id `author/ID1+ID2`, which will match any cards with any authors (or collaborators) named by the list of IDs, separated by a `+`. 1 or more IDs are supported.
+Another type id `author/ID1+ID2`, which will match any cards with any authors (or collaborators) named by the list of IDs, separated by a `+`. 1 or more IDs are supported. The special id of `me` will match the currently signed-in user. So you could do `author/me` to see only cards you authored.
 
 Another type is `about-concept/concept+str`. This selects any cards that are about the given concept. `concept+string` can be either a string representing the concept to pivot off of, or the ID of the concept card.
 
