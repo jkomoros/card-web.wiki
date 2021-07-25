@@ -166,6 +166,8 @@ Another type is `combine`. It's like the ability to do a union filter of normal 
 
 Another type id `author/ID1+ID2`, which will match any cards with any authors (or collaborators) named by the list of IDs, separated by a `+`. 1 or more IDs are supported. The special id of `me` will match the currently signed-in user. So you could do `author/me` to see only cards you authored.
 
+Another type is `same-type/CARD-ID`, which matches any card that has the same card-type as the given card. `different-type` is similar but opposite.
+
 Another type is `about-concept/concept+str`. This selects any cards that are about the given concept. `concept+string` can be either a string representing the concept to pivot off of, or the ID of the concept card.
 
 Another type is `missing-concept/concept+str`. This selects cards that _appear_ to reference the given concept but don't yet have an explicit concept reference--that is, if you were to open them to edit them, they wouldn't let you save without either accepting or rejecting the suggested concept. `concept+str` may be either a string for the concept in question, or the concept card ID, or the special character `+`, which means "any card that is missing any suggested concept". 
